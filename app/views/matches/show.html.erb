@@ -13,7 +13,7 @@
             </div>
             <div class="level-right">
               <div class="level-item">
-                <span class="tag is-<%= status_tag_color(@match.status) %> is-medium">
+                <span class="tag <%= status_tag_color(@match.status) %> is-medium">
                   <%= @match.status.titleize %>
                 </span>
               </div>
@@ -26,18 +26,18 @@
               <div class="level is-mobile">
                 <div class="level-item">
                   <div>
-                    <p class="title is-2 <%= 'has-text-success' if @match.player1_score > @match.player2_score %>">
+                    <p class="title is-2 num <%= 'has-text-success' if @match.player1_score > @match.player2_score %>">
                       <%= @match.player1_score if @my_player == @match.player1 %>
                       <%= @match.player2_score if @my_player == @match.player2 %>
                     </p>
                   </div>
                 </div>
                 <div class="level-item">
-                  <p class="is-size-3 has-text-grey-light">-</p>
+                  <p class="is-size-3 has-text-grey-light">–</p>
                 </div>
-                <div class="level-itemmatchgame.rmatchgame.rbb">
+                <div class="level-item">
                   <div>
-                    <p class="title is-2 <%= 'has-text-success' if @match.player2_score > @match.player1_score %>">
+                    <p class="title is-2 num <%= 'has-text-success' if @match.player2_score > @match.player1_score %>">
                       <%= @match.player2_score if @my_player == @match.player1 %>
                       <%= @match.player1_score if @my_player == @match.player2 %>
                     </p>
@@ -115,14 +115,14 @@
                           <% available = available_races.include?(race) %>
                           <%= button_to race.name, match_player_race_path(match_player, race_id: race.id),
                               method: :post,
-                              class: "button is-medium is-fullwidth #{available ? 'is-primary' : 'is-dark is-outlined'}",
+                              class: "button is-medium is-fullwidth #{available ? 'is-primary' : 'is-dark'}",
                               disabled: !available %>
                         </div>
                       <% end %>
                     </div>
                   <% else %>
                     <div class="has-text-centered">
-                      <span class="tag is-success is-light is-medium">
+                      <span class="tag is-success is-medium">
                         <i class="fas fa-check mr-2"></i>
                         Race: <%= pick.race&.name %>
                       </span>
@@ -133,7 +133,7 @@
                     <p class="has-text-centered has-text-grey">Waiting for race selection...</p>
                   <% else %>
                     <div class="has-text-centered">
-                      <span class="tag is-info is-light is-medium">
+                      <span class="tag is-info is-medium">
                         <i class="fas fa-check mr-2"></i>
                         Race: <%= pick.race&.name %>
                       </span>
@@ -159,7 +159,7 @@
             <p class="has-text-centered has-text-grey is-size-7 mb-2">Game 1 - Map Banning</p>
             
             <% if week_map %>
-              <div class="notification is-info is-light has-text-centered mb-4">
+              <div class="notification is-info has-text-centered mb-4">
                 <strong>This week's map:</strong> <%= week_map.name %>
               </div>
             <% end %>
@@ -189,7 +189,7 @@
               <% else %>
                 <% if match_player.player.user == Current.user %>
                     <div class="has-text-centered">
-                    <span class="tag is-danger is-light is-medium">
+                    <span class="tag is-danger is-medium">
                       <i class="fas fa-ban mr-2"></i>
                       You banned: <%= pick.banned_map&.name %>
                     </span>
@@ -235,7 +235,7 @@
           <div class="box">
             <p class="has-text-centered has-text-grey is-size-7 mb-2">Game <%= @match.current_game.game_number %></p>
             <div class="has-text-centered">
-              <span class="tag is-info is-light is-medium">
+              <span class="tag is-info is-medium">
                 <i class="fas fa-map mr-2"></i>
                 <%= @match.current_game.map.name %>
               </span>
@@ -246,7 +246,7 @@
         <%# In Progress Phase %>
         <% if @match.in_progress? && @match.current_game %>
           <div class="box">
-            <div class="notification is-info is-light">
+            <div class="notification is-info">
               <p class="is-size-5 has-text-centered">
                 <strong>Game <%= @match.current_game.game_number %></strong><br>
                 <span class="icon-text is-centered">
@@ -273,7 +273,7 @@
         
         <%# Match Completed %>
         <% if @match.completed? %>
-          <div class="box has-background-<%= @match.winner == @my_player ? 'success' : 'danger' %>-light">
+          <div class="box">
             <div class="has-text-centered">
               <% if @match.winner == @my_player %>
                 <p class="title is-2 has-text-success">
@@ -284,8 +284,8 @@
               <% else %>
                 <p class="title is-2 has-text-danger">Defeat</p>
               <% end %>
-              <p class="subtitle is-4">
-                <%= @match.player1_score %> - <%= @match.player2_score %>
+              <p class="subtitle is-4 num">
+                <%= @match.player1_score %> – <%= @match.player2_score %>
               </p>
             </div>
           </div>
@@ -329,7 +329,7 @@
         <% end %>
         
         <div class="mt-5">
-          <%= link_to "Back to Dashboard", dashboard_path, class: "has-text-link" %>
+          <%= link_to "← Back to Dashboard", dashboard_path, class: "has-text-link" %>
         </div>
       </div>
     </div>

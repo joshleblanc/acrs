@@ -1,355 +1,857 @@
 /*
- * Application styles — Bulma 1.0 refinements.
- * Loaded after Bulma. Scheme-aware: only hue/shape tokens are overridden globally;
- * scheme colors (backgrounds, borders, text) remain Bulma-driven so light/dark mode work.
+ * ACRS — Dark theme styling
+ * MatchCard / Standings / League design inspired by LeagueManager
  */
 
-/* ============================================================
-   Design tokens — hue & shape only (safe for light + dark)
-   ============================================================ */
+/* ── Design Tokens ── */
 :root {
-  /* Brand palette: deep indigo primary, vibrant accents */
-  --bulma-primary-h: 244;
-  --bulma-primary-s: 64%;
-  --bulma-primary-l: 56%;
+  /* Surface colors */
+  --color-bg: #0f1117;
+  --color-bg-raised: #181b24;
+  --color-bg-surface: #1e2230;
+  --color-bg-hover: #252a38;
 
-  --bulma-link-h: 244;
-  --bulma-link-s: 64%;
-  --bulma-link-l: 56%;
+  /* Borders */
+  --color-border: #2a2f3e;
+  --color-border-subtle: #1f2333;
 
-  --bulma-info-h: 198;
-  --bulma-info-s: 86%;
-  --bulma-info-l: 50%;
+  /* Text */
+  --color-text: #e4e6ed;
+  --color-text-secondary: #9298ab;
+  --color-text-tertiary: #626880;
 
-  --bulma-success-h: 152;
-  --bulma-success-s: 60%;
-  --bulma-success-l: 42%;
+  /* Accent — warm gold */
+  --color-accent: #d4a847;
+  --color-accent-dim: #b08c35;
+  --color-accent-bg: rgba(212, 168, 71, 0.1);
 
-  --bulma-warning-h: 36;
-  --bulma-warning-s: 95%;
-  --bulma-warning-l: 54%;
+  /* Tier colors */
+  --color-tier-s: #d4a847;
+  --color-tier-a: #7ca1d4;
+  --color-tier-b: #7cd49a;
 
-  --bulma-danger-h: 354;
-  --bulma-danger-s: 75%;
-  --bulma-danger-l: 56%;
+  /* Status colors */
+  --color-win: #5cb87a;
+  --color-loss: #d45c5c;
+  --color-pending: #626880;
+
+  /* Focus ring */
+  --color-focus: #6ea8fe;
 
   /* Typography */
-  --bulma-family-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --bulma-family-secondary: "Space Grotesk", "Inter", sans-serif;
-  --bulma-body-family: var(--bulma-family-primary);
-  --bulma-title-family: var(--bulma-family-secondary);
-  --bulma-body-line-height: 1.6;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
 
-  /* Shape */
-  --bulma-radius-small: 6px;
-  --bulma-radius: 10px;
-  --bulma-radius-medium: 14px;
-  --bulma-radius-large: 18px;
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Layout */
+  --max-width: 72rem;
+  --border-radius: 8px;
+  --border-radius-sm: 4px;
 }
 
-/* ============================================================
-   Global polish
-   ============================================================ */
-html { scroll-behavior: smooth; }
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-body {
-  min-height: 100vh;
+html {
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Light-mode page wash */
-@media (prefers-color-scheme: light) {
-  body {
-    background:
-      radial-gradient(1200px 600px at -10% -20%, hsla(244, 70%, 55%, 0.10), transparent 60%),
-      radial-gradient(900px 500px at 110% 0%, hsla(198, 86%, 50%, 0.08), transparent 55%),
-      var(--bulma-body-background-color);
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Focus styles ── */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Links ── */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+.has-text-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.has-text-link:hover {
+  color: var(--color-text);
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6,
+.title, .subtitle {
+  color: var(--color-text);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h1, .title.is-1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+h2, .title.is-2 { font-size: 1.375rem; letter-spacing: -0.015em; }
+h3, .title.is-3 { font-size: 1.125rem; }
+h4, .title.is-4 { font-size: 1rem; }
+h5, .title.is-5 { font-size: 0.875rem; }
+h6, .title.is-6 { font-size: 0.75rem; }
+
+.heading {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* ── Layout ── */
+.section {
+  padding: var(--space-lg) var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--space-2xl) var(--space-xl);
   }
 }
 
-/* Dark-mode page wash */
-@media (prefers-color-scheme: dark) {
-  body {
-    background:
-      radial-gradient(1200px 600px at -10% -20%, hsla(244, 70%, 55%, 0.18), transparent 60%),
-      radial-gradient(900px 500px at 110% 0%, hsla(280, 70%, 55%, 0.14), transparent 55%),
-      var(--bulma-body-background-color);
-  }
+.container {
+  max-width: var(--max-width);
 }
 
-/* Explicit scheme classes (Bulma supports .theme-light / .theme-dark too) */
-html.theme-light body {
-  background:
-    radial-gradient(1200px 600px at -10% -20%, hsla(244, 70%, 55%, 0.10), transparent 60%),
-    radial-gradient(900px 500px at 110% 0%, hsla(198, 86%, 50%, 0.08), transparent 55%),
-    var(--bulma-body-background-color);
-}
-html.theme-dark body {
-  background:
-    radial-gradient(1200px 600px at -10% -20%, hsla(244, 70%, 55%, 0.18), transparent 60%),
-    radial-gradient(900px 500px at 110% 0%, hsla(280, 70%, 55%, 0.14), transparent 55%),
-    var(--bulma-body-background-color);
-}
-
-.title, .subtitle { letter-spacing: -0.01em; }
-.title { font-weight: 700; }
-
-/* ============================================================
-   Navbar — gradient brand bar (works in both schemes since it's colored)
-   ============================================================ */
-.navbar.is-primary {
-  background: linear-gradient(135deg, hsl(244, 64%, 52%) 0%, hsl(264, 60%, 56%) 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 6px 24px -10px rgba(36, 24, 120, 0.45);
+/* ── Cards & Boxes ── */
+.card,
+.box {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 220ms ease;
 }
 
-.navbar.is-primary .navbar-item,
-.navbar.is-primary .navbar-link {
-  transition: background-color 160ms ease, color 160ms ease;
+.card:hover,
+.box:hover {
+  border-color: var(--color-border);
 }
 
-.navbar.is-primary .navbar-brand .navbar-item.is-size-4 {
-  font-family: var(--bulma-family-secondary);
-  letter-spacing: 0.04em;
+.box.is-paddingless {
+  padding: 0;
 }
 
-.navbar.is-primary .navbar-item:hover,
-.navbar.is-primary .navbar-link:hover {
-  background-color: rgba(255, 255, 255, 0.14) !important;
+.card-content {
+  padding: var(--space-lg);
 }
 
-.navbar-dropdown {
-  border-radius: var(--bulma-radius);
-  box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.28);
-  border: 1px solid var(--bulma-border-weak);
+.card-footer {
+  border-top: 1px solid var(--color-border);
+  background: transparent;
 }
 
-/* ============================================================
-   Hero
-   ============================================================ */
+.card-footer-item {
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+
+.card-footer-item:hover {
+  background: var(--color-accent-bg);
+}
+
+/* ── Hero (dark variant) ── */
 .hero.is-primary {
-  background: linear-gradient(135deg, hsl(244, 64%, 50%) 0%, hsl(280, 60%, 52%) 60%, hsl(310, 60%, 54%) 100%);
+  background: linear-gradient(135deg, #181b24 0%, #1e2230 100%);
+  border-bottom: 1px solid var(--color-border);
   position: relative;
-  overflow: hidden;
 }
 
 .hero.is-primary::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.10), transparent 45%);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212, 168, 71, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(124, 161, 212, 0.06), transparent 45%);
   pointer-events: none;
 }
 
-.hero.is-primary .hero-body { position: relative; }
+.hero.is-primary .hero-body {
+  position: relative;
+}
 
 .hero.is-primary .title,
 .hero.is-primary .subtitle {
-  color: #fff;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+  color: var(--color-text);
+  text-shadow: none;
 }
 
-.hero .title.is-1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-
-/* ============================================================
-   Cards & boxes — use Bulma border vars so dark mode adapts
-   ============================================================ */
-.card,
-.box {
-  border-radius: var(--bulma-radius-medium);
-  border: 1px solid var(--bulma-border-weak);
-  box-shadow:
-    0 1px 2px hsla(0, 0%, 0%, 0.04),
-    0 10px 28px -14px hsla(0, 0%, 0%, 0.18);
-  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
-              border-color 220ms ease;
+.hero .title.is-1 {
+  font-size: clamp(2rem, 5vw, 3rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  .card, .box {
-    box-shadow:
-      0 1px 2px hsla(0, 0%, 0%, 0.4),
-      0 14px 32px -14px hsla(0, 0%, 0%, 0.6);
-  }
+/* ── Navbar (dark variant) ── */
+.navbar.is-primary {
+  background: var(--color-bg-raised);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
 }
 
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 2px 4px hsla(0, 0%, 0%, 0.06),
-    0 22px 40px -14px hsla(0, 0%, 0%, 0.22);
-  border-color: hsla(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l), 0.35);
-}
-
-.card-content { padding: 1.5rem; }
-
-.card-footer { border-top: 1px solid var(--bulma-border-weak); }
-
-.card-footer-item {
-  font-weight: 600;
-  color: hsl(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l));
+.navbar.is-primary .navbar-item,
+.navbar.is-primary .navbar-link {
+  color: var(--color-text-secondary);
   transition: background-color 160ms ease, color 160ms ease;
 }
 
-.card-footer-item:hover {
-  background: hsla(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l), 0.08);
+.navbar.is-primary .navbar-brand .navbar-item {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
 }
 
-/* Nested boxes — flatten and use weak border */
-.box .box {
-  box-shadow: none;
-  border: 1px solid var(--bulma-border-weak);
-  border-radius: var(--bulma-radius);
+.navbar.is-primary .navbar-item:hover,
+.navbar.is-primary .navbar-link:hover {
+  background-color: var(--color-bg-hover) !important;
+  color: var(--color-text);
 }
 
-/* ============================================================
-   Buttons
-   ============================================================ */
+.navbar.is-primary .navbar-item.is-active,
+.navbar.is-primary .navbar-link.is-active {
+  color: var(--color-text);
+}
+
+.navbar-burger span {
+  background-color: var(--color-text-secondary);
+}
+
+.navbar-dropdown {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-dropdown .navbar-item {
+  color: var(--color-text-secondary);
+}
+
+.navbar-dropdown .navbar-item:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.navbar-divider {
+  background: var(--color-border);
+}
+
+/* Navbar buttons */
+.button.is-light {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button.is-light:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+
+.button.is-info.is-light {
+  background: var(--color-accent-bg);
+  border-color: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+/* ── Buttons ── */
 .button {
+  font-family: var(--font-body);
   font-weight: 600;
-  border-radius: var(--bulma-radius);
+  border-radius: var(--border-radius);
   transition: transform 140ms ease, box-shadow 200ms ease, background-color 160ms ease, color 160ms ease;
 }
 
-.button:hover { transform: translateY(-1px); }
-.button:active { transform: translateY(0); }
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
 
 .button.is-primary {
-  background: linear-gradient(135deg, hsl(244, 64%, 56%), hsl(264, 60%, 56%));
+  background: linear-gradient(135deg, #d4a847 0%, #b08c35 100%);
   border: none;
-  color: #fff;
-  box-shadow: 0 6px 16px -6px hsla(244, 64%, 50%, 0.5);
+  color: #0f1117;
+  box-shadow: 0 6px 16px -6px rgba(212, 168, 71, 0.4);
 }
 
 .button.is-primary:hover {
-  background: linear-gradient(135deg, hsl(244, 70%, 52%), hsl(264, 64%, 54%));
-  box-shadow: 0 10px 22px -8px hsla(244, 64%, 50%, 0.6);
+  background: linear-gradient(135deg, #e0b654 0%, #c49a40 100%);
+  box-shadow: 0 10px 22px -8px rgba(212, 168, 71, 0.5);
 }
 
-.button.is-info {
-  background: linear-gradient(135deg, hsl(198, 86%, 50%), hsl(210, 86%, 56%));
+.button.is-success {
+  background: var(--color-win);
   border: none;
   color: #fff;
 }
 
-/* ============================================================
-   Tags — keep Bulma's scheme-aware colors, just refine shape
-   ============================================================ */
-.tag:not(body) {
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  border-radius: 999px;
+.button.is-danger {
+  background: var(--color-loss);
+  border: none;
+  color: #fff;
 }
 
-.tag.is-medium { font-size: 0.875rem; }
-
-/* Bulma 1.0's `.tag.is-light` lacks an explicit text color, which renders as
-   low-contrast grey-on-white. Force a readable pairing in both schemes. */
-.tag.is-light {
-  background: var(--bulma-scheme-main-bis);
-  color: var(--bulma-text-strong);
-  border: 1px solid var(--bulma-border-weak);
+.button.is-info {
+  background: var(--color-tier-a);
+  border: none;
+  color: #fff;
 }
 
-/* ============================================================
-   Tables — use Bulma vars so borders/text adapt to scheme
-   ============================================================ */
-.table { background-color: transparent; }
+.button.is-small {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.button.is-medium {
+  font-size: 0.875rem;
+}
+
+/* ── Tables ── */
+.table {
+  background-color: transparent;
+  color: var(--color-text);
+}
 
 .table th {
-  font-family: var(--bulma-family-secondary);
+  font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bulma-text-weak, var(--bulma-text));
-  border-bottom: 1px solid var(--bulma-border);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
 }
 
 .table td {
-  border-bottom: 1px solid var(--bulma-border-weak);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: var(--space-sm) var(--space-md);
   vertical-align: middle;
 }
 
 .table.is-striped tbody tr:nth-child(even) {
-  background-color: var(--bulma-scheme-main-bis);
+  background-color: var(--color-bg-surface);
 }
 
 .table.is-hoverable tbody tr:hover {
-  background-color: hsla(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l), 0.08) !important;
+  background-color: var(--color-bg-hover);
 }
 
-/* "You" row highlight — works on light & dark since it's a tinted overlay */
-.table tbody tr.has-background-success-dark {
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Numeric columns */
+.num,
+.has-text-right,
+.has-text-centered {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.has-text-centered {
+  text-align: center;
+}
+
+/* Positive/negative values */
+.num--positive,
+.has-text-success {
+  color: var(--color-win) !important;
+}
+
+.num--negative,
+.has-text-danger {
+  color: var(--color-loss) !important;
+}
+
+.has-text-grey,
+.has-text-grey-light {
+  color: var(--color-text-secondary) !important;
+}
+
+.has-text-warning {
+  color: var(--color-tier-s) !important;
+}
+
+.has-text-weight-bold {
+  font-weight: 600;
+}
+
+/* "You" row highlight */
+.has-background-success-dark {
   background: linear-gradient(90deg,
-    hsla(var(--bulma-success-h), var(--bulma-success-s), 50%, 0.22),
-    hsla(var(--bulma-success-h), var(--bulma-success-s), 50%, 0.06)) !important;
-  border-left: 3px solid hsl(var(--bulma-success-h), var(--bulma-success-s), var(--bulma-success-l));
+    rgba(92, 184, 122, 0.15),
+    rgba(92, 184, 122, 0.06)) !important;
+  border-left: 3px solid var(--color-win);
 }
 
-/* Bulma's `has-background-success-dark` forces white text on the cell, which
-   then cascades into descendants that don't set their own color (e.g. plain
-   text and `.tag.is-light`). Pin the cell text to the scheme's normal text
-   color so it stays readable on the tinted gradient row. */
-.table tbody tr.has-background-success-dark td {
-  color: var(--bulma-text) !important;
+.has-background-success-dark td {
+  color: var(--color-text) !important;
 }
 
-/* ============================================================
-   Forms
-   ============================================================ */
+/* ── Tags / Badges ── */
+.tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: none;
+  padding: 0.2rem 0.6rem;
+}
+
+.tag.is-medium {
+  font-size: 0.75rem;
+}
+
+.tag.is-small {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.tag.is-success {
+  background: rgba(92, 184, 122, 0.15);
+  color: var(--color-win);
+}
+
+.tag.is-info {
+  background: rgba(124, 161, 212, 0.15);
+  color: var(--color-tier-a);
+}
+
+.tag.is-warning {
+  background: rgba(212, 168, 71, 0.15);
+  color: var(--color-tier-s);
+}
+
+.tag.is-danger {
+  background: rgba(212, 92, 92, 0.15);
+  color: var(--color-loss);
+}
+
+.tag.is-dark,
+.tag.is-black,
+.tag.is-light {
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.tag.is-primary {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+/* Tier badges */
+.tag.is-tier-s {
+  background: rgba(212, 168, 71, 0.15);
+  color: var(--color-tier-s);
+}
+
+.tag.is-tier-a {
+  background: rgba(124, 161, 212, 0.15);
+  color: var(--color-tier-a);
+}
+
+.tag.is-tier-b {
+  background: rgba(124, 212, 154, 0.15);
+  color: var(--color-tier-b);
+}
+
+/* ── Forms ── */
 .input,
 .textarea,
 .select select {
-  border-radius: var(--bulma-radius);
-  border: 1px solid var(--bulma-border);
+  font-family: var(--font-body);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
   box-shadow: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-tertiary);
 }
 
 .input:focus,
 .textarea:focus,
 .select select:focus {
-  border-color: hsl(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l));
-  box-shadow: 0 0 0 3px hsla(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l), 0.18);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-bg);
 }
 
-/* ============================================================
-   Notifications
-   ============================================================ */
-.notification { border-radius: var(--bulma-radius); }
+.label {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.help {
+  color: var(--color-text-tertiary);
+}
+
+/* ── Notifications ── */
+.notification {
+  border-radius: var(--border-radius);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.notification.is-success {
+  background: rgba(92, 184, 122, 0.12);
+  border-color: rgba(92, 184, 122, 0.3);
+}
+
+.notification.is-danger {
+  background: rgba(212, 92, 92, 0.12);
+  border-color: rgba(212, 92, 92, 0.3);
+}
+
+.notification.is-warning {
+  background: rgba(212, 168, 71, 0.12);
+  border-color: rgba(212, 168, 71, 0.3);
+}
+
+.notification.is-info {
+  background: rgba(124, 161, 212, 0.12);
+  border-color: rgba(124, 161, 212, 0.3);
+}
 
 .notification.is-primary {
-  background: linear-gradient(135deg, hsl(244, 64%, 56%), hsl(264, 60%, 56%));
-  color: #fff;
+  background: var(--color-accent-bg);
+  border-color: var(--color-accent-dim);
+  color: var(--color-accent);
 }
 
-.notification.is-primary .title,
-.notification.is-primary .subtitle { color: #fff; }
-
-.notification.is-primary .tag.is-light {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
+.notification.is-light {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
 }
 
-/* ============================================================
-   Misc
-   ============================================================ */
-.heading {
-  font-family: var(--bulma-family-secondary);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bulma-text-weak, var(--bulma-text));
+.delete {
+  background: var(--color-bg-hover);
+}
+
+/* ── Level ── */
+.level {
+  align-items: center;
+}
+
+.level-left,
+.level-right {
+  align-items: center;
+}
+
+.level-item {
+  color: var(--color-text-secondary);
+}
+
+.has-text-current {
+  color: var(--color-accent);
+}
+
+/* ── Match Cards ── */
+.match-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.match-card:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border);
+}
+
+/* Tier accent stripes */
+.match-card--tier-s { border-left: 3px solid var(--color-tier-s); }
+.match-card--tier-a { border-left: 3px solid var(--color-tier-a); }
+.match-card--tier-b { border-left: 3px solid var(--color-tier-b); }
+
+/* Match card elements */
+.match-card__player {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-card__player--right {
+  text-align: right;
+}
+
+.match-card__player--winner {
   font-weight: 600;
-  margin-bottom: 0.35rem;
+  color: var(--color-win);
 }
 
+.match-card__score {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.match-card__score--win { color: var(--color-win); }
+.match-card__score--loss { color: var(--color-loss); }
+
+.match-card__vs {
+  color: var(--color-text-tertiary);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Match table rows ── */
+.match-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background 0.15s ease;
+}
+
+.match-row:hover {
+  background: var(--color-bg-hover);
+}
+
+.match-row:last-child {
+  border-bottom: none;
+}
+
+/* ── Section headers ── */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.section-header h2 {
+  flex-shrink: 0;
+}
+
+/* ── Round headers ── */
+.round-header {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-sm) 0;
+  margin-top: var(--space-md);
+}
+
+.round-header:first-child {
+  margin-top: 0;
+}
+
+/* ── Group header ── */
+.group-header {
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.group-header .title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ── Tier sections ── */
+.tier-section {
+  margin-bottom: var(--space-2xl);
+}
+
+.tier-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: var(--space-lg);
+}
+
+.tier-bar--s { background: var(--color-tier-s); }
+.tier-bar--a { background: var(--color-tier-a); }
+.tier-bar--b { background: var(--color-tier-b); }
+
+/* ── Tier badges (standalone) ── */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tier-badge--s { background: rgba(212, 168, 71, 0.15); color: var(--color-tier-s); }
+.tier-badge--a { background: rgba(124, 161, 212, 0.15); color: var(--color-tier-a); }
+.tier-badge--b { background: rgba(124, 212, 154, 0.15); color: var(--color-tier-b); }
+
+/* ── Standings table ── */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.standings-table__position {
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+  font-size: 0.75rem;
+  margin-right: 0.25rem;
+}
+
+.standings-table__empty {
+  padding: var(--space-lg);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ── Empty states ── */
+.is-size-4,
+.is-size-5 {
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+}
+
+.has-text-grey {
+  color: var(--color-text-secondary) !important;
+}
+
+/* ── Icons ── */
+.icon {
+  color: var(--color-text-secondary);
+}
+
+.icon.has-text-warning { color: var(--color-tier-s); }
+.icon.has-text-success { color: var(--color-win); }
+.icon.has-text-danger { color: var(--color-loss); }
+.icon.has-text-grey { color: var(--color-text-tertiary); }
+.icon.has-text-primary,
+.icon.has-text-current { color: var(--color-accent); }
+
+/* Bronze medal color */
+.icon.Bronze,
+.fa-medal[style*="cd7f32"] {
+  color: #cd7f32 !important;
+}
+
+/* ── Spacing utilities ── */
+.mt-5 { margin-top: var(--space-xl); }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--space-xs); }
+.mb-2 { margin-bottom: var(--space-sm); }
+.mb-4 { margin-bottom: var(--space-lg); }
+.ml-1 { margin-left: var(--space-xs); }
+.ml-2 { margin-left: var(--space-sm); }
+.mr-1 { margin-right: var(--space-xs); }
+.mr-2 { margin-right: var(--space-sm); }
+
+.p-4 { padding: var(--space-lg); }
+.px-4 { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.pt-3 { padding-top: var(--space-md); }
+
+.is-paddingless { padding: 0; }
+
+/* ── Columns ── */
+.columns.is-centered {
+  justify-content: center;
+}
+
+.column.is-10 {
+  flex: none;
+  width: 83.333333%;
+}
+
+@media (max-width: 768px) {
+  .column.is-10 {
+    width: 100%;
+  }
+}
+
+/* ── Loading state ── */
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2xl);
+  color: var(--color-text-secondary);
+}
+
+/* ── Visually hidden (accessible) ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Animations ── */
 .section {
   animation: fadeUp 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -359,7 +861,105 @@ html.theme-dark body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-a.has-text-link {
-  font-weight: 600;
-  transition: color 140ms ease;
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+}
+
+/* ── Form icons ── */
+.control.has-icons-left .input,
+.control.has-icons-left .select select {
+  padding-left: 2.5em;
+}
+
+.control.has-icons-left .icon {
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0.75rem;
+}
+
+.icon.is-small {
+  font-size: 0.875rem;
+}
+
+.icon.is-left {
+  left: 0;
+}
+
+.icon.is-right {
+  right: 0;
+}
+
+.control.has-icons-right .input,
+.control.has-icons-right .select select {
+  padding-right: 2.5em;
+}
+
+.control.has-icons-right .icon.is-right {
+  color: var(--color-text-tertiary);
+}
+
+/* ── Dividers ── */
+hr {
+  background: var(--color-border);
+  border: none;
+  height: 1px;
+  margin: 1.5rem 0;
+}
+
+/* ── Media ── */
+.media {
+  align-items: flex-start;
+}
+
+.media-content {
+  flex: 1;
+}
+
+/* ── Icon text ── */
+.icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.icon-text .icon {
+  flex-shrink: 0;
+}
+
+/* ── Responsive utilities ── */
+.columns.is-mobile.is-vcentered {
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .column.is-5-tablet,
+  .column.is-4-desktop {
+    flex: none;
+    width: 100%;
+  }
 }

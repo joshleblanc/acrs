@@ -13,14 +13,14 @@
         <div class="column is-4">
           <div class="box has-text-centered">
             <p class="heading">ELO Rating</p>
-            <p class="title is-4"><%= @player.elo || 1000 %></p>
+            <p class="title is-4 num"><%= @player.elo || 1000 %></p>
           </div>
         </div>
         <div class="column is-4">
           <div class="box has-text-centered">
             <p class="heading">Status</p>
             <p class="title is-4">
-              <span class="tag is-<%= @player.groups.any? ? 'success' : 'warning' %> is-medium">
+              <span class="tag <%= @player.groups.any? ? 'is-success' : 'is-warning' %> is-medium">
                 <%= @player.groups.any? ? @player.groups.first.name : 'Unassigned' %>
               </span>
             </p>
@@ -47,8 +47,8 @@
                     <% opponent = match.match_players.where.not(player: @player).first&.player %>
                     <tr>
                       <td><%= opponent&.name || "TBD" %></td>
-                      <td><%= match.scheduled_at&.strftime("%b %d, %Y") || "Not scheduled" %></td>
-                      <td><span class="tag is-<%= match.not_started? ? 'warning' : 'info' %>"><%= match.status %></span></td>
+                      <td class="num"><%= match.scheduled_at&.strftime("%b %d, %Y") || "Not scheduled" %></td>
+                      <td><span class="tag <%= match.not_started? ? 'is-warning' : 'is-info' %>"><%= match.status %></span></td>
                       <td><%= link_to "View", match, class: "button is-small is-primary" %></td>
                     </tr>
                   <% end %>
@@ -82,11 +82,11 @@
                     <tr>
                       <td><%= opponent&.name || "Unknown" %></td>
                       <td>
-                        <span class="tag is-<%= my_result ? 'success' : 'danger' %>">
+                        <span class="tag <%= my_result ? 'is-success' : 'is-danger' %>">
                           <%= my_result ? 'Win' : 'Loss' %>
                         </span>
                       </td>
-                      <td><%= match.final_score_for(@player) %></td>
+                      <td class="num"><%= match.final_score_for(@player) %></td>
                       <td><%= link_to "View", match, class: "button is-small is-light" %></td>
                     </tr>
                   <% end %>

@@ -3,11 +3,11 @@
     <div class="container">
       <h1 class="title is-2"><%= @league.name %></h1>
       <p class="subtitle">
-        <span class="tag is-<%= @league.active? ? 'success' : @league.accepting_signups? ? 'info' : 'dark' %> is-medium">
+        <span class="tag <%= @league.active? ? 'is-success' : @league.accepting_signups? ? 'is-info' : 'is-dark' %> is-medium">
           <%= @league.status.titleize %>
         </span>
         <% if @league.match_day.present? %>
-          <span class="tag is-light is-medium ml-2">
+          <span class="tag is-dark is-medium ml-2">
             <i class="fas fa-calendar mr-1"></i>
             <%= @league.match_day.titleize %>
           </span>
@@ -23,14 +23,14 @@
       <div class="column is-10">
         
         <% if flash[:notice] %>
-          <div class="notification is-success is-light">
+          <div class="notification is-success">
             <button class="delete" onclick="this.parentElement.remove()"></button>
             <%= flash[:notice] %>
           </div>
         <% end %>
         
         <% if flash[:alert] %>
-          <div class="notification is-danger is-light">
+          <div class="notification is-danger">
             <button class="delete" onclick="this.parentElement.remove()"></button>
             <%= flash[:alert] %>
           </div>
@@ -38,7 +38,7 @@
         
         <% if @league.description.present? %>
           <div class="box">
-            <h2 class="title is-5">About</h2>
+            <h2 class="title is-4">About</h2>
             <p class="content"><%= @league.description %></p>
           </div>
         <% end %>
@@ -46,14 +46,14 @@
         <% if @league.active? && @league.groups.any? %>
           <%# Group Standings %>
           <div class="box">
-            <h2 class="title is-5">Group Standings</h2>
+            <h2 class="title is-4">Group Standings</h2>
             <% @league.groups.ordered.each do |group| %>
-              <div class="box is-paddingless">
-                <div class="notification is-primary mb-0">
+              <div class="box is-paddingless mb-4">
+                <div class="group-header">
                   <p class="title is-5 mb-0">
                     <span class="icon"><i class="fas fa-users"></i></span>
                     <%= group.name %> Group
-                    <span class="tag is-light ml-2"><%= group.players.count %> players</span>
+                    <span class="tag is-dark ml-2"><%= group.players.count %> players</span>
                   </p>
                 </div>
                 <% if group.players.any? %>
@@ -78,7 +78,7 @@
                             <% case index when 0 %>
                               <span class="icon has-text-warning"><i class="fas fa-trophy"></i></span>
                             <% when 1 %><span class="icon has-text-grey"><i class="fas fa-medal"></i></span>
-                            <% when 2 %><span class="icon has-text Bronze"><i class="fas fa-medal" style="color: #cd7f32"></i></span>
+                            <% when 2 %><span class="icon" style="color: #cd7f32"><i class="fas fa-medal"></i></span>
                             <% else %><%= index + 1 %>
                             <% end %>
                           </td>
@@ -106,7 +106,7 @@
         <% if @league.active? && @upcoming_by_group&.any? %>
           <%# Upcoming Matches %>
           <div class="box">
-            <h2 class="title is-5">
+            <h2 class="title is-4">
               <span class="icon-text">
                 <span class="icon"><i class="fas fa-calendar-alt"></i></span>
                 <span>Upcoming Matches</span>
@@ -115,7 +115,7 @@
 
             <% @upcoming_by_group.each do |group, rounds| %>
               <div class="box is-paddingless mb-4">
-                <div class="notification is-primary mb-0">
+                <div class="group-header">
                   <p class="title is-6 mb-0">
                     <span class="icon"><i class="fas fa-users"></i></span>
                     <%= group.name %> Group
@@ -124,7 +124,7 @@
 
                 <% rounds.each do |round_number, round_matches| %>
                   <div class="px-4 pt-3">
-                    <p class="heading mb-2">
+                    <p class="round-header">
                       <%= round_number ? "Round #{round_number}" : "Unscheduled" %>
                     </p>
                   </div>
@@ -140,8 +140,8 @@
                               <%= p1&.name || "TBD" %>
                             </span>
                           </td>
-                          <td class="has-text-centered has-text-grey" style="width: 16%">
-                            <span class="tag is-light">vs</span>
+                          <td class="has-text-centered" style="width: 16%">
+                            <span class="tag is-dark">vs</span>
                           </td>
                           <td style="width: 42%">
                             <span class="<%= 'has-text-weight-bold' if is_mine && p2 == @player %>">
@@ -152,7 +152,7 @@
                             <% if is_mine %>
                               <%= link_to "Open", match, class: "button is-small is-primary" %>
                             <% else %>
-                              <span class="tag is-<%= status_tag_color(match.status) %>"><%= match.status.titleize %></span>
+                              <span class="tag <%= status_tag_color(match.status) %>"><%= match.status.titleize %></span>
                             <% end %>
                           </td>
                         </tr>
@@ -167,7 +167,7 @@
 
         <% if @league.accepting_signups? %>
           <div class="box">
-            <h2 class="title is-5">Participants</h2>
+            <h2 class="title is-4">Participants</h2>
             <p class="is-size-4 has-text-weight-bold"><%= @league.players.count %></p>
             <p class="has-text-grey">players signed up</p>
           </div>
@@ -195,7 +195,7 @@
               </div>
             <% else %>
               <div class="box">
-                <h2 class="title is-5">Join This League</h2>
+                <h2 class="title is-4">Join This League</h2>
                 <p class="mb-4">Enter a display name to use in this league:</p>
                 
                 <%= form_with url: league_signup_path(@league), method: :post do |form| %>
@@ -216,11 +216,11 @@
               </div>
             <% end %>
           <% else %>
-            <div class="box has-background-warning-light">
-              <h2 class="title is-5">Sign Up Required</h2>
+            <div class="box">
+              <h2 class="title is-4">Sign Up Required</h2>
               <p class="mb-4">Create an account or sign in to join this league.</p>
               <div class="buttons">
-                <%= link_to "Sign In", new_session_path(return_to: request.url), class: "button is-primary" %>
+                <%= link_to "Sign In", new_session_path(return_to: request.url), class: "button is-light" %>
                 <%= link_to "Create Account", new_registration_path(return_to: request.url), class: "button is-info" %>
               </div>
             </div>
@@ -249,7 +249,7 @@
         <% end %>
         
         <div class="mt-5">
-          <%= link_to "Back to Leagues", leagues_path, class: "has-text-link" %>
+          <%= link_to "← Back to Leagues", leagues_path, class: "has-text-link" %>
         </div>
       </div>
     </div>
